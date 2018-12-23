@@ -39,6 +39,9 @@ AMQSBCG0 - starts here
 $ sh mq-delete.sh
 
 ```
+4. (simple-queuemanager-userdata-using-mq-ami)[https://github.com/mqfellow/mqfellow-docs/blob/master/simple-queuemanager-userdata-using-mq-ami.txt] - It uses AMI that has IBM MQ binary already installed. The total startup time is 2 minutes.
+
+
 
 
 
