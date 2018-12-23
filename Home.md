@@ -8,6 +8,37 @@ MQFellow project shows different IBM MQ installation scenario from basic to adva
 
 2. [auto-mq-install-vpc-public-subnet](https://github.com/mqfellow/auto-mq-install-vpc-public-subnet) - Installing IBM MQ v9 using shell script. It requires the following as the input. [mq-install.sh](https://github.com/mqfellow/auto-mq-install-vpc-public-subnet/blob/master/mq-install.sh) [mq-delete.sh](https://github.com/mqfellow/auto-mq-install-vpc-public-subnet/blob/master/mq-delete.sh) 
 
-3. 
+3. [simple-queuemanager](https://github.com/mqfellow/mqfellow-docs/blob/master/simple-queuemanager-userdata.txt) - Simple QueueManager. Use the userdata from this link on the mq-install.sh script
+
+```
+$ sh mq-install.sh
+
+ssh -i "mqfellow-us-west-2.pem" ec2-user@IP
+sudo su -
+su mqm
+-bash-4.2$ ./amqsput QL.A QM01
+Sample AMQSPUT0 start
+target queue is QL.A
+aaaaa
+bbbbb
+Sample AMQSPUT0 end
+-bash-4.2$ ./amqsget QL.A QM01
+Sample AMQSGET0 start
+message <aaaaa>
+message <bbbbb>
+^C
+-bash-4.2$ ./amqsbcg QL.A QM01
+AMQSBCG0 - starts here
+**********************
+ MQOPEN - 'QL.A'
+ No more messages 
+ MQCLOSE
+ MQDISC
+-bash-4.2$ 
+
+$ sh mq-delete.sh
+
+```
+
 
 
